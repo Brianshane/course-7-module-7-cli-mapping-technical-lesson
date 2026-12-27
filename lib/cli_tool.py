@@ -51,9 +51,10 @@ if __name__ == "__main__":
 
 import argparse
 # TODO: Import Task and User classes from models module
+from models import Task,User
 
 # TODO: Initialize an empty dictionary to store users
-
+users={}
 
 # TODO: Define function to handle adding a task
 def add_task(args):
@@ -61,7 +62,12 @@ def add_task(args):
     # - Get or create a User based on args.user
     # - Create a Task using args.title
     # - Add the task to the user's task list
-    pass
+    user =users.get(args.user) or
+    User(args.user)
+    user[args.user] = user
+    task =Task(args.title)
+    user.add_task(task)
+
 
 
 # TODO: Define function to handle completing a task
@@ -70,7 +76,15 @@ def complete_task(args):
     # - Look up the user in the dictionary
     # - Find the task by title
     # - Mark the task as complete
-    pass
+    user =users.get(args.user)
+    if user:
+        for task in user.tasks:
+            if task.title ==args.title:
+                task.complete()
+                return
+            print("task not found")
+        else:
+            print("usern not found") 
 
 
 def main():
